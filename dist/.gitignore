@@ -1,0 +1,3 @@
+# Keep this folder, ignore the binaries (use GitHub Releases for distribution)
+*
+!.gitignore
