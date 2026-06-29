@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rsync GUI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <div class="header">
+      <h1>rsync GUI</h1>
+      <button id="theme-toggle" class="theme-toggle" title="Toggle light/dark">🌙</button>
+    </div>
+
+    <section class="card">
+      <h2>Paths</h2>
+      <div class="path-row">
+        <label for="src">Source</label>
+        <input id="src" type="text" placeholder="/path/to/source/" />
+        <button data-browse="src">Browse</button>
+      </div>
+      <div class="path-row">
+        <label for="dst">Destination</label>
+        <input id="dst" type="text" placeholder="/path/to/destination/" />
+        <button data-browse="dst">Browse</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="options-head">
+        <h2>Options</h2>
+        <div class="mode-toggle">
+          <label><input type="radio" name="mode" value="simple" checked /> Simple</label>
+          <label><input type="radio" name="mode" value="advanced" /> Advanced</label>
+        </div>
+      </div>
+
+      <!-- Simple mode: friendly presets + a few plain-language toggles. -->
+      <div id="simple-mode">
+        <div class="presets">
+          <label class="preset">
+            <input type="radio" name="preset" value="copy" checked />
+            <span class="preset-title">Copy / merge (safe)</span>
+            <span class="preset-desc">Copy everything; never deletes anything at the destination.</span>
+          </label>
+          <label class="preset">
+            <input type="radio" name="preset" value="mirror" />
+            <span class="preset-title">Mirror (exact copy)</span>
+            <span class="preset-desc">Make the destination identical to the source; extras are deleted.</span>
+          </label>
+          <label class="preset">
+            <input type="radio" name="preset" value="update" />
+            <span class="preset-title">Update only (newer files)</span>
+            <span class="preset-desc">Only copy files that are newer or missing at the destination.</span>
+          </label>
+        </div>
+
+        <div class="simple-toggles">
+          <label class="opt"><input type="checkbox" id="s-compress" /> <span>Compress during transfer</span></label>
+          <label class="opt"><input type="checkbox" id="s-dryrun" /> <span>Preview first (dry run)</span></label>
+          <label class="opt"><input type="checkbox" id="s-verbose" /> <span>Show details</span></label>
+        </div>
+      </div>
+
+      <!-- Advanced mode: the full flag grid (hidden until selected). -->
+      <div id="advanced-mode" class="hidden">
+        <div id="option-groups" class="groups"></div>
+
+        <div class="advanced">
+          <label class="opt" title="--exclude=PATTERN: exclude files matching PATTERN">
+            <input type="checkbox" id="opt-exclude" />
+            <span><code>--exclude</code> exclude pattern</span>
+          </label>
+          <input id="exclude-val" type="text" placeholder="e.g. *.tmp" />
+
+          <label class="opt" title="--bwlimit=RATE: limit socket I/O bandwidth (KB/s)">
+            <input type="checkbox" id="opt-bwlimit" />
+            <span><code>--bwlimit</code> bandwidth limit (KB/s)</span>
+          </label>
+          <input id="bwlimit-val" type="number" min="1" placeholder="e.g. 1000" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Command</h2>
+      <input id="cmd-preview" type="text" readonly />
+    </section>
+
+    <div class="actions">
+      <button id="start">Start Transfer</button>
+      <button id="cancel" class="secondary" disabled>Cancel</button>
+    </div>
+
+    <section class="card">
+      <div class="progress-head">
+        <span>Progress</span><span id="pct">0%</span>
+      </div>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <div class="stats">
+        <span>Speed <strong id="stat-speed">—</strong></span>
+        <span>ETA <strong id="stat-eta">—</strong></span>
+        <span>Files <strong id="stat-files">—</strong></span>
+      </div>
+      <div id="status" class="status"></div>
+    </section>
+
+    <section class="card">
+      <button id="log-toggle" class="log-toggle">▶ Output log</button>
+      <pre id="log" class="log hidden"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

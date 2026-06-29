@@ -1,0 +1,8 @@
+# Rust build cache
+/src-tauri/target/
+
+# Node
+/node_modules/
+
+# IDE
+/.idea/
